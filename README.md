@@ -6,6 +6,59 @@ Wallace Petterson Leal Chaves · Professor Vagner dos Santos
 
 A aplicação permite cadastrar, listar, editar e excluir eventos pela interface web. A API também oferece consulta e cadastro em JSON.
 
+## Capturas da aplicação
+
+[Computador · 1100 px](docs/tela-1100.svg) · [Celular · 390 px](docs/tela-390.svg)
+
+<img src="docs/tela-1100.svg" width="68%" alt="Tela no computador"> <img src="docs/tela-390.svg" width="25%" alt="Tela no celular">
+
+## Fluxo e banco de dados
+
+```mermaid
+flowchart TD
+ A[Formulário] --> B[Blueprint Flask]
+ C[API JSON] --> B
+ B --> D[EventoDAO]
+ D --> E[SQLAlchemy e SQLite]
+```
+
+```mermaid
+erDiagram
+ PARTICIPANTE ||--o{ INSCRICAO : realiza
+ EVENTO ||--o{ INSCRICAO : recebe
+ PARTICIPANTE {
+ int id PK
+ string nome
+ string email
+ }
+ INSCRICAO {
+ int id PK
+ int participante_id FK
+ int evento_id FK
+ string data_inscricao
+ }
+ EVENTO {
+ int id PK
+ string nome
+ string data
+ string local
+ int vagas
+ }
+```
+
+## Testes automatizados
+
+Após instalar as dependências, execute na raiz do projeto.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install pytest
+.\.venv\Scripts\python.exe -m pytest -q tests/test_eventos.py
+```
+
+Os [testes](tests/test_eventos.py) usam SQLite em memória e exercitam o Blueprint real. [Ver execuções no GitHub Actions](https://github.com/WallaceLeaal/projeto_eventos/actions/workflows/verificar.yml).
+
+**Uso local.** A exclusão atual usa GET. Antes de abrir a aplicação ao público, migre a exclusão para POST com proteção CSRF, restrinja alterações a usuários autorizados e desative o modo de depuração.
+
 ## Executar no Windows
 
 Com Python 3 e Git instalados, abra o PowerShell.
